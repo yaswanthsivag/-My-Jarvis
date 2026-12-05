@@ -20,15 +20,18 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-
-      - name: Extract Project
-        run: unzip JARVIS_Android_Starter.zip
-
-      - name: Build APK
-        uses: gradle/gradle-build-action@v3
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-          arguments: -p JarvisAndroidStarter assembleDebug
+
+      - name: Extract Project
+        run: |
+          unzip -o JARVIS_Android_Starter.zip
+          ls -la JarvisAndroidStarter
+
+      - name: Build APK
+        run: gradle -p JarvisAndroidStarter assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
